@@ -13,21 +13,35 @@ window.BRANSON_CONFIG = {
   depositAmount: 50,
   depositDeadline: '',   // e.g. '3/1/2027' — the countdown shows once this is set
   teamDiscount: 0,      // $ off per player if every deposit is in; 0 hides the discount box
-  tripName: 'Ballparks of America, Branson, MO',
+  tripName: 'Summer 2027 tournament',
+  // Family lodging estimate in each player popup (data/lodging.json). Off
+  // while the destination is undecided; it was the Branson Fall Creek condo.
+  showLodging: false,
 
   // How to pay, from the team's donation form (pdf/). Shown in the How to Pay
   // section and on each player's card. The Venmo note is filled in for people
-  // as "Storm 12U Branson (Player Name)", the memo the form asks for.
+  // as "Storm 12U Summer Tournament (Player Name)".
+  // form: '' hides the donation form links. The current PDF
+  // (pdf/Storm-12U-Branson-Donation-Form.pdf) says Branson, so it's off until
+  // the org makes a new one.
   payment: {
     venmo: 'WallkillTravelOrganization',
     payableTo: 'Wallkill Travel Organization',
     mailTo: ['Hudson Valley Storm', '3 Lira St.', 'Wallkill, NY 12589'],
-    memo: 'Storm 12U Branson',
+    memo: 'Storm 12U Summer Tournament',
     email: 'WallkillTravelTeams@gmail.com',
     phone: '845-843-8548',
-    form: 'pdf/Storm-12U-Branson-Donation-Form.pdf'
+    form: ''
   },
 
+  // No tournament picked yet (Branson is off; Myrtle Beach is possible but not
+  // definite), so there's no countdown and no payment marks on the team bar.
+  // When a tournament is confirmed, fill these in the same way as the Branson
+  // values kept below.
+  event: null,
+  teamPayments: []
+
+  /* ON HOLD (Branson, 2026-12-05):
   // The tournament (from ballparksofamerica.com/event-46760). Drives the
   // countdown and the dates under the Ballparks logo.
   event: {
@@ -49,4 +63,5 @@ window.BRANSON_CONFIG = {
     { label: '3rd payment', amount: 2500, due: '1/31/2027' },
     { label: 'Final payment', amount: 'rest', due: '4/1/2027' }
   ]
+  */
 };

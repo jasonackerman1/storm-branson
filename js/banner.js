@@ -1,9 +1,8 @@
-// Banner: the Ballparks of America photo shows right away (CSS background).
-// Their Vimeo video loads behind it and fades in only once it's actually
-// playing, so the banner is never empty. If it never plays (Low Power Mode,
+// Banner: a ballfield photo shows right away (CSS background). The video
+// loads behind it and fades in only once it's actually playing, so the
+// banner is never empty. If it never plays (Low Power Mode,
 // blocked, slow connection), the photo just stays.
 (function () {
-  var VIDEO_ID = '1196142378';
   var media = document.getElementById('banner-media');
   var pageBg = document.getElementById('page-bg');
   var breakdown = document.querySelector('.roster-head');
@@ -42,39 +41,26 @@
   var saveData = navigator.connection && navigator.connection.saveData;
   if (reduceMotion || saveData) return;
 
-  var iframe = document.createElement('iframe');
-  iframe.src = 'https://player.vimeo.com/video/' + VIDEO_ID + '?background=1&dnt=1&keyboard=0';
-  iframe.allow = 'autoplay; fullscreen; picture-in-picture';
-  iframe.title = '';
-  iframe.tabIndex = -1;
-  iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-
-  // Size the 16:9 video to cover the banner, like background-size: cover.
-  function fit() {
-    var w = media.offsetWidth, h = media.offsetHeight;
-    if (w / h > 16 / 9) { iframe.style.width = w + 'px'; iframe.style.height = Math.ceil(w * 9 / 16) + 'px'; }
-    else { iframe.style.height = h + 'px'; iframe.style.width = Math.ceil(h * 16 / 9) + 'px'; }
-  }
-
-  function send(msg) {
-    if (iframe.contentWindow) iframe.contentWindow.postMessage(JSON.stringify(msg), 'https://player.vimeo.com');
-  }
-
-  window.addEventListener('message', function (e) {
-    if (e.origin !== 'https://player.vimeo.com' || e.source !== iframe.contentWindow) return;
-    var data = e.data;
-    if (typeof data === 'string') { try { data = JSON.parse(data); } catch (err) { return; } }
-    if (!data) return;
-    if (data.event === 'ready') {
-      send({ method: 'addEventListener', value: 'timeupdate' });
-    } else if ((data.event === 'playProgress' || data.event === 'timeupdate') && data.data && data.data.seconds > 0.25) {
-      // Wait until frames are actually moving, so there's no black flash.
-      media.classList.add('video-on');
-    }
+  // Generic ballfield footage (Mixkit, free, no credit needed), stored in the
+  // repo. The Ballparks of America Vimeo video (1196142378) is on hold with the
+  // Branson header; it's in git history if the trip comes back.
+  var video = document.createElement('video');
+  video.muted = true;
+  video.defaultMuted = true;
+  video.loop = true;
+  video.autoplay = true;
+  video.playsInline = true;
+  video.setAttribute('muted', '');
+  video.setAttribute('playsinline', '');
+  video.setAttribute('aria-hidden', 'true');
+  video.preload = 'auto';
+  video.poster = 'media/banner.jpg';
+  video.src = 'media/banner.mp4';
+  // Fade in only once frames are moving, so the photo never flashes to black.
+  video.addEventListener('timeupdate', function onTime() {
+    if (video.currentTime > 0.25) { media.classList.add('video-on'); video.removeEventListener('timeupdate', onTime); }
   });
-
-  fit();
-  window.addEventListener('resize', fit);
-  if (window.ResizeObserver) new ResizeObserver(fit).observe(media);
-  media.appendChild(iframe);
+  media.appendChild(video);
+  var p = video.play();
+  if (p && p.catch) p.catch(function () {});
 })();

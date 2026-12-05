@@ -206,7 +206,7 @@
       deposit: num(CONFIG.depositAmount) || 50,
       deadline: parseDate(CONFIG.depositDeadline),
       discount: num(CONFIG.teamDiscount),
-      trip: CONFIG.tripName || 'Ballparks of America, Branson, MO',
+      trip: CONFIG.tripName || 'Summer tournament',
       event: CONFIG.event || null,
       teamPayments: CONFIG.teamPayments || []
     };
@@ -457,7 +457,8 @@
   // Countdown on the route, event name and dates under the Ballparks logo.
   function renderTrip() {
     var ev = model.settings.event;
-    if (!ev) return;
+    // The Branson route header is on hold, so its countdown spots may be gone.
+    if (!ev || !$('event-name') || !$('route-countdown')) return;
     var start = parseDate(ev.start), end = parseDate(ev.end);
     $('event-name').textContent = ev.name || '';
     if (start && end) {
@@ -468,8 +469,8 @@
     var el = $('route-countdown');
     if (!start) { el.hidden = true; return; }
     var days = daysUntil(start), toEnd = end ? daysUntil(end) : days;
-    if (days > 1) el.innerHTML = '<b>' + days + '</b> days to Branson';
-    else if (days === 1) el.innerHTML = '<b>1</b> day to Branson';
+    if (days > 1) el.innerHTML = '<b>' + days + '</b> days to go';
+    else if (days === 1) el.innerHTML = '<b>1</b> day to go';
     else if (toEnd >= 0) el.innerHTML = '<b>Game time!</b>';
     else el.innerHTML = '<b>We made it!</b>';
   }
@@ -710,6 +711,7 @@
   // ---------- family lodging (data/lodging.json, refreshed daily by a GitHub Action) ----------
   var lodging = null;
   function loadLodging() {
+    if (!CONFIG.showLodging) return Promise.resolve(null);
     return fetch('data/lodging.json?_=' + Date.now(), { cache: 'no-store' })
       .then(function (res) { return res.ok ? res.json() : null; })
       .catch(function () { return null; });
@@ -764,8 +766,8 @@
     if (!PAY) { el.hidden = true; document.querySelectorAll('.pay-cta').forEach(function (a) { a.hidden = true; }); return; }
     el.innerHTML =
       '<div class="prep-head"><h2 id="pay-title">How to Pay</h2>' +
-        '<div class="prep-downloads"><a class="prep-download" href="' + esc(PAY.form) + '" target="_blank" rel="noopener" download>' +
-        '<span aria-hidden="true">⬇</span> Donation Form (PDF)</a></div></div>' +
+        (PAY.form ? '<div class="prep-downloads"><a class="prep-download" href="' + esc(PAY.form) + '" target="_blank" rel="noopener" download>' +
+        '<span aria-hidden="true">⬇</span> Donation Form (PDF)</a></div>' : '') + '</div>' +
       '<p class="prep-note">Families, friends and sponsors can give any amount. Say which player it’s for so it goes in the right bucket. ' +
         'Payments show up on this page once an organizer records them, so give it a few days.</p>' +
       '<div class="pay-grid">' +
@@ -781,7 +783,7 @@
           '<ul>' +
             '<li>Make it payable to <strong>' + esc(PAY.payableTo) + '</strong>.</li>' +
             '<li>In the memo, write <strong>' + esc(PAY.memo) + '</strong> and the player’s name.</li>' +
-            '<li>Include the completed <a href="' + esc(PAY.form) + '" target="_blank" rel="noopener">donation form</a>.</li>' +
+            (PAY.form ? '<li>Include the completed <a href="' + esc(PAY.form) + '" target="_blank" rel="noopener">donation form</a>.</li>' : '') +
             '<li>Mail it to:<address class="pay-address">' + PAY.mailTo.map(esc).join('<br>') + '</address></li>' +
           '</ul>' +
         '</div>' +

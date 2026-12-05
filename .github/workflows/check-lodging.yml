@@ -5,8 +5,10 @@ name: Check lodging price
 # dashboard, and opens an issue (GitHub emails you) if the price changes or the
 # room sells out.
 on:
-  schedule:
-    - cron: '17 13 * * *'   # about 9am Eastern
+  # ON HOLD (2026-12-05): Branson is off, so the automatic schedule is paused.
+  # Uncomment these two lines to turn it back on.
+  # schedule:
+  #   - cron: '17 13 * * *'   # about 9am Eastern
   workflow_dispatch:
 
 permissions:

@@ -1,6 +1,17 @@
 # Storm Branson — Project Status
 
-_Last updated: 2026-10-28_
+_Last updated: 2026-12-05_
+
+## PIVOT (2026-12-05): no set destination, just a summer tournament fund
+After a team meeting, Branson is probably off. A Myrtle Beach tournament (likely the Ripken Experience) is possible but nothing is definite, so the page is now a general **Storm 12U Summer 2027 Tournament Fund** with no destination or dates. The jerseys, totals, stat cards, How to Pay and the live sheet work exactly as before. Jason's choices:
+- **Header:** Storm wordmark + "Hudson Valley Storm 12U / Summer 2027 Tournament Fund / Destination and dates to come". Background is generic ballfield footage, `media/banner.mp4` (Mixkit clip 853, free, no credit, ~0.8 MB) with `media/banner.jpg` as the still. Played by `js/banner.js` as a muted looping `<video>`.
+- **Branson pieces hidden, not deleted** (`ON HOLD (Branson, 2026-12-05)` comments): the route header + countdown + BoA logo and the whole Know Before You Go section in `index.html`; `event` and `teamPayments` in `js/config.js` (now `null` / `[]`, the old values commented below them, so there are no payment marks or countdown); family lodging in the player popup (`showLodging: false`). The BoA Vimeo video code is in git history (before this commit).
+- **Goal stays $1,000 per player + $50 deposit** until real costs are known.
+- **Venmo note is now "Storm 12U Summer Tournament (Player Name)"**, same memo on the check instructions. The donation form PDF says Branson, so it's hidden (`form: ''`) until the org makes a new one; the file is still in `pdf/`.
+- **The daily lodging check and weekly BoA check are paused**: their `schedule:` lines are commented out in `.github/workflows/`. The manual Run button still works.
+- Web address unchanged (`/storm-branson/`), since renaming the repo would break the link families have. The sheet is unchanged.
+
+**When a tournament is confirmed:** fill `event` and `teamPayments` in `js/config.js`, put a route-style header back (the Branson one is the template), rebuild Know Before You Go for that place, get a new donation form, and set the goal if it changes.
 
 ## What it is
 A live fundraising dashboard for the Storm 11U trip to the Ballparks of America tournament (Branson, MO). Each player has a $1,000 "bucket," and the $50 commitment deposit counts toward it. The tournament is the **2027 Global Games, Jul 29 – Aug 2, 2027** (12U, $995/player; event page https://www.ballparksofamerica.com/event-46760). The old "$100 off if every deposit is in" message was retired 2026-10-22 as out of date (`teamDiscount: 0` hides it).

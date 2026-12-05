@@ -6,8 +6,10 @@ name: Check Ballparks of America pages
 # and new wording if anything changed. Closer to the trip, switch the schedule
 # to daily: '23 13 * * *'.
 on:
-  schedule:
-    - cron: '23 13 * * 1'   # Mondays, about 9am Eastern
+  # ON HOLD (2026-12-05): Branson is off, so the automatic schedule is paused.
+  # Uncomment these two lines to turn it back on.
+  # schedule:
+  #   - cron: '23 13 * * 1'   # Mondays, about 9am Eastern
   workflow_dispatch:
 
 permissions:
