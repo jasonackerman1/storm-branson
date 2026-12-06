@@ -531,7 +531,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
 .banner-media {
   position: absolute;
   inset: 0;
-  background: var(--bg) url('../media/banner.jpg?v=2') center 50% / cover no-repeat;
+  background: var(--bg) url('../media/banner.jpg?v=3') center 40% / cover no-repeat;
 }
 .banner-media iframe,
 .banner-media video {

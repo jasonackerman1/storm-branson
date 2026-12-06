@@ -54,8 +54,8 @@
   video.setAttribute('playsinline', '');
   video.setAttribute('aria-hidden', 'true');
   video.preload = 'auto';
-  video.poster = 'media/banner.jpg?v=2';
-  video.src = 'media/banner.mp4?v=2';
+  video.poster = 'media/banner.jpg?v=3';
+  video.src = 'media/banner.mp4?v=3';
   // Fade in only once frames are moving, so the photo never flashes to black.
   video.addEventListener('timeupdate', function onTime() {
     if (video.currentTime > 0.25) { media.classList.add('video-on'); video.removeEventListener('timeupdate', onTime); }
