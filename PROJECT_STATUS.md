@@ -1,6 +1,26 @@
 # Storm Branson — Project Status
 
-_Last updated: 2026-12-05_
+_Last updated: 2026-12-05 (evening)_
+
+## Later 2026-12-05: background, stat cards, General Fund bucket
+- **Background** is a generic, no-people clip: a slow push-in on a worn baseball in a glove (Mixkit 28454, free, no credit), `media/banner.mp4` + `media/banner.jpg`. Jason rejected the adult batter clip; the Ripken YouTube video was tried and dropped (mostly adults talking plus Ripken text; only ~2 s of kids).
+- **The four stat cards are gone** (Deposits in, Buckets full, General fund, Average per player). The jerseys already show deposits.
+- **General Fund is now a bucket card**, always last in The Breakdown: it fills red on the same $1,000 scale as a jersey (gold at $1,000), shows the amount and "Not tied to a player", and opens the General Fund popup. Money goes there when the Player column is blank **or says "General Fund"** (also "General" or "Team"); those rows never become a jersey. Nicole's ~$100 from Sideline Society gear sales goes here (Player = General Fund).
+
+## Trip research (2026-12-05), for when a tournament is picked
+**Roster minimums:**
+- *Ballparks of America (Branson):* the 2027 event page says "minimum roster requirement per team is 13 participants (11 players and 2 coaches)"; its payment section says just "13 participants (players and coaches)". Ask BoA which applies. Locks April 1; after that a dropped player can be replaced but there's no refund.
+- *Ripken Experience (Myrtle Beach):* "13 Participant Minimum Required (Players + Coaches)". 10 players + 3 coaches = 13.
+- With 10 players, both need 3 coaches to reach 13; at 12 people either would probably charge for the missing spot. Jason: coaches pay their own way, so don't build coach fees into player numbers.
+
+**Ripken Hang Ten Week-Long Experience, Aug 1-6, 2027 (Sun-Fri), Myrtle Beach SC:**
+- $575 per participant for 10U-12U (13U-16U $600), "expires 12/8" (2026) with no later price shown. $1,000 team deposit to register; the rest of the schedule depends on when you register (call 410-306-7575).
+- Deposit was fully refundable only before Oct 1, 2026. Now: cancel >90 days out = credit only; 60-90 days = lose the deposit; <60 days = lose everything.
+- Includes: 6-9 games, Opening Ceremonies + Skills Competition, player/coach gifts, MLB ambassador + private coach Q&A, entertainment package (contents not listed), walk-up music, free parking/gate, free Pelicans tickets for players and coaches.
+- Not included: lodging (kids stay with families, no team housing, no stay-to-play rule), food (coolers/outside food allowed, concessions, water in dugouts), shirts ($39.86), photos, streaming.
+- Hotel block on EventConnect event 46990: 13 hotels, 5 nights about $1,090 (Grande Cayman 2 queens) to $2,000+ (oceanfront chains); 2-bedroom condos about $2,200-2,300. Cutoffs June 2 to July 11, 2027. $500 off registration if the team books 50+ room nights through partner hotels plus an accommodations form.
+- Rules: USSSA bat list (2 1/4-2 3/4 barrel, BPF 1.15/BBCOR/USA), 2-hour time limit, pool games can tie, Ankored age verification, one roster per player.
+- Comparison per player: BoA $995 (kids in team suites, families still book a room, ~$849/4 nights, and the team must fill 8 rooms a night) vs Ripken $575 (families pay for the kids' rooms, ~$1,100-2,000 for 5 nights; every kid needs an adult there).
 
 ## PIVOT (2026-12-05): no set destination, just a summer tournament fund
 After a team meeting, Branson is probably off. A Myrtle Beach tournament (likely the Ripken Experience) is possible but nothing is definite, so the page is now a general **Storm 12U Summer 2027 Tournament Fund** with no destination or dates. The jerseys, totals, stat cards, How to Pay and the live sheet work exactly as before. Jason's choices:

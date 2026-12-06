@@ -683,3 +683,7 @@ body { position: relative; }
 .sheet-pay .venmo-btn { margin-top: 0; flex: 1 1 200px; }
 .sheet-pay-check { color: var(--accent); font-size: 14px; font-weight: 700; }
 .prep-contact a[href^="tel:"] { white-space: nowrap; }
+
+/* ---- General Fund card: a bucket instead of a jersey ---- */
+.card-sub { font-size: 12px; color: var(--text-dim); margin-top: 6px; }
+.card-general .bucket { overflow: visible; }

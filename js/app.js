@@ -167,18 +167,25 @@
     });
   }
 
+  // "General Fund" (or just "General") in the Player column means team money
+  // that isn't for one player, same as leaving Player blank.
+  function isGeneral(name) {
+    var n = norm(name);
+    return n === 'general fund' || n === 'general' || n === 'team';
+  }
+
   // Split the one-tab rows into roster, money received, and sponsors.
   function splitRows(rows) {
     var players = [], seen = {}, payments = [], sponsors = {}, sponsorOrder = [];
     var rank = { paid: 0, pledged: 1, asked: 2, declined: 3 };
     rows.forEach(function (r) {
-      if (r.player) {
+      if (r.player && !isGeneral(r.player)) {
         var pk = norm(r.player);
         if (!seen[pk]) { seen[pk] = { number: '', name: r.player.trim() }; players.push(seen[pk]); }
         if (!seen[pk].number && r.number) seen[pk].number = r.number.trim();
       }
       if (num(r.amount)) payments.push(r);
-      var isSponsor = r.from && r.player && (norm(r.type) === 'sponsor' || r.status);
+      var isSponsor = r.from && r.player && !isGeneral(r.player) && (norm(r.type) === 'sponsor' || r.status);
       if (!isSponsor) return;
       var key = norm(r.player) + '|' + norm(r.from);
       var status = r.status || (num(r.amount) ? 'Paid' : 'Asked');
@@ -236,7 +243,7 @@
         date: parseDate(r.date), dateText: r.date || '', from: r.from || '', amount: amount,
         method: r.method || '', type: r.type || '', notes: r.notes || ''
       };
-      var who = norm(r.player);
+      var who = isGeneral(r.player) ? '' : norm(r.player);
       var player = who ? byKey[who] : null;
       if (who && !player) {
         warnings.payments[r.player.trim()] = (warnings.payments[r.player.trim()] || 0) + 1;
@@ -302,6 +309,8 @@
       p.pct = settings.goal ? p.total / settings.goal : 0;
     });
     general.payments.sort(byDateDesc);
+    general.pct = settings.goal ? general.total / settings.goal : 0;
+    general.full = general.total >= settings.goal;
 
     var playerMoney = players.reduce(function (s, p) { return s + p.total; }, 0);
     // Test rows from the starter spreadsheet have Notes starting with "SAMPLE".
@@ -344,6 +353,34 @@
       '<text class="jersey-num" x="60" y="82" style="' + numStyle + '">' + num + '</text>' +
       '</svg>';
   }
+  // Bucket graphic for the General Fund. Its fill runs from the bottom of the
+  // pail (y 106) to the rim (y 36).
+  var BUCKET_PATH = 'M22 36 L98 36 L88 104 Q60 112 32 104 Z';
+  function bucketLevel(pct) {
+    var p = Math.max(0, Math.min(1, pct));
+    if (p <= 0) return 118;
+    return 106 - p * (106 - 32);
+  }
+  function bucketSVG(g, uid) {
+    var waveTop = 'M-60 0 q15 -5 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 L180 130 L-60 130 Z';
+    return '<svg class="jersey bucket" viewBox="0 0 120 120" aria-hidden="true">' +
+      '<defs><clipPath id="clip-' + uid + '"><path d="' + BUCKET_PATH + '"/></clipPath></defs>' +
+      '<path d="M26 38 Q60 -2 94 38" fill="none" stroke="#8a8a8a" stroke-width="3" stroke-linecap="round"/>' +
+      '<path class="jersey-body" d="' + BUCKET_PATH + '" filter="url(#f-drop)"/>' +
+      '<g clip-path="url(#clip-' + uid + ')">' +
+        '<g class="jersey-fill" data-level="' + bucketLevel(g.pct) + '" style="transform:translateY(' + (prevLevels[uid] != null ? prevLevels[uid] : 118) + 'px)">' +
+          '<g class="jersey-wave"><path d="' + waveTop + '" fill="url(#' + (g.full ? 'g-gold' : 'g-red') + ')"/></g>' +
+        '</g>' +
+        '<path d="M24 50 L96 50 M28 88 L92 88" stroke="#000" stroke-opacity=".35" stroke-width="2"/>' +
+        '<rect x="0" y="0" width="120" height="120" fill="url(#g-shade)"/>' +
+      '</g>' +
+      '<path d="' + BUCKET_PATH + '" fill="none" stroke="' + (g.full ? '#f8b000' : '#000') + '" stroke-opacity="' + (g.full ? 1 : .8) + '" stroke-width="1.2" stroke-linejoin="round"/>' +
+      '<ellipse cx="60" cy="36" rx="38" ry="4.5" fill="none" stroke="#9a9a9a" stroke-width="2.5"/>' +
+      '<text class="jersey-num-edge" x="60" y="76" style="font-size:20px">TEAM</text>' +
+      '<text class="jersey-num" x="60" y="76" style="font-size:20px">TEAM</text>' +
+      '</svg>';
+  }
+
   // One name size and one number size for every jersey: the largest that lets
   // the longest last name (and widest number) fit across the chest.
   var CHEST_WIDTH = 58, NAME_WIDTH = 52, NAME_MAX = 13, NUM_MAX = 40;
@@ -427,18 +464,6 @@
 
     var n = m.players.length;
     var deposits = m.players.filter(function (p) { return p.hasDeposit; }).length;
-    var full = m.players.filter(function (p) { return p.full; }).length;
-    var stillNeeded = m.players.reduce(function (s, p) { return s + Math.max(0, st.goal - p.total); }, 0);
-
-    $('stat-deposits').textContent = deposits;
-    $('stat-deposits-of').textContent = '/' + n;
-    $('stat-deadline').textContent = deadlineText(st.deadline);
-    $('stat-full').textContent = full;
-    $('stat-full-of').textContent = '/' + n;
-    $('stat-full-sub').textContent = stillNeeded ? money(stillNeeded) + ' still to go' : 'Every bucket is full!';
-    $('stat-general-value').textContent = money(m.general.total);
-    $('stat-avg').textContent = money(n ? Math.round(m.playerMoney / n) : 0);
-    $('stat-avg-sub').textContent = 'Goal ' + money(st.goal) + ' each';
 
     renderTrip();
     renderPaymentMarks();
@@ -572,9 +597,24 @@
         '<div class="card-amount">' + money(p.total) + ' <small>/ ' + money(goal) + '</small></div>' +
         '<div class="mini-bar"><div style="width:' + Math.min(100, p.pct * 100) + '%"></div></div>' +
         '</button>';
-    }).join('');
+    }).join('') + generalCard();
     animateFills(grid);
     model.players.forEach(function (p, i) { prevLevels['p' + i] = fillLevel(p.pct); });
+    prevLevels.general = bucketLevel(model.general.pct);
+  }
+
+  // The General Fund: a bucket instead of a jersey, always last in The Breakdown.
+  // It fills on the same scale as a player ($1,000), but has no goal of its own.
+  var GENERAL_KEY = '__general';
+  function generalCard() {
+    var g = model.general;
+    return '<button type="button" class="card card-general' + (g.full ? ' full' : '') + '" data-key="' + GENERAL_KEY + '" ' +
+      'aria-label="General Fund, ' + money(g.total) + ', not tied to a player">' +
+      bucketSVG(g, 'general') +
+      '<div class="card-name">General Fund</div>' +
+      '<div class="card-amount">' + money(g.total) + '</div>' +
+      '<div class="card-sub">Not tied to a player</div>' +
+      '</button>';
   }
 
   function renderWarnings() {
@@ -857,9 +897,10 @@
   });
   $('grid').addEventListener('click', function (e) {
     var card = e.target.closest('.card');
-    if (card) openPlayer(card.getAttribute('data-key'));
+    if (!card) return;
+    if (card.getAttribute('data-key') === GENERAL_KEY) openGeneral();
+    else openPlayer(card.getAttribute('data-key'));
   });
-  $('stat-general').addEventListener('click', function () { if (model) openGeneral(); });
   $('sheet').addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeSheet(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
   $('refresh').addEventListener('click', refresh);
