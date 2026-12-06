@@ -17,6 +17,7 @@ _Last updated: 2026-12-05 (end of day, checkpoint)_
 
 **Ripken Hang Ten Week-Long Experience, Aug 1-6, 2027 (Sun-Fri), Myrtle Beach SC:**
 - $575 per participant for 10U-12U (13U-16U $600), "expires 12/8" (2026) with no later price shown. $1,000 team deposit to register; the rest of the schedule depends on when you register (call 410-306-7575).
+- **Price history (Wayback Machine, 12U):** 2026 season: $550 "Stage 1" to 10/16/2025 -> $575 "Stage 2" to 12/4/2025 -> **$625 "Full Price"** by Feb 2026 (no snapshot between Nov 12 and Feb 13, so a short middle step can't be ruled out). 2025 season: $575 to 11/30/2024 (full price then listed as $625), but in December the $575 was **extended to 1/31/2025** and full price lowered to $600; $600 from Feb 2025. So after 12/8/2026, expect about **$625** (+$50 per player), possibly with an extension like 2024's.
 - Deposit was fully refundable only before Oct 1, 2026. Now: cancel >90 days out = credit only; 60-90 days = lose the deposit; <60 days = lose everything.
 - Includes: 6-9 games, Opening Ceremonies + Skills Competition, player/coach gifts, MLB ambassador + private coach Q&A, entertainment package (contents not listed), walk-up music, free parking/gate, free Pelicans tickets for players and coaches.
 - Not included: lodging (kids stay with families, no team housing, no stay-to-play rule), food (coolers/outside food allowed, concessions, water in dugouts), shirts ($39.86), photos, streaming.
