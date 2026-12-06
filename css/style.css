@@ -692,7 +692,7 @@ body { position: relative; }
    The team bar's 34px bottom margin was room for payment-date labels, which
    are on hold; if they come back, restore that margin. ---- */
 .top-fund { padding-top: calc(12px + env(safe-area-inset-top)); }
-.banner .hero { padding-top: 14px; }
+.banner .hero { padding-top: 24px; }
 .grand-total { font-size: clamp(56px, 15vw, 100px); line-height: 1; }
 .team-bar-wrap { margin-bottom: 14px; }
 .pay-cta { margin-top: 4px; }
