@@ -3,7 +3,7 @@
 _Last updated: 2026-12-05 (evening)_
 
 ## Later 2026-12-05: background, stat cards, General Fund bucket
-- **Background** is a generic, no-people clip: a slow push-in on a worn baseball in a glove (Mixkit 28454, free, no credit), `media/banner.mp4` + `media/banner.jpg`. Jason rejected the adult batter clip; the Ripken YouTube video was tried and dropped (mostly adults talking plus Ripken text; only ~2 s of kids).
+- **Background** is a generic, no-people clip: an aerial drone shot of a youth game in a park (Pexels 37166138, free, no credit; picked 2026-12-05 over the earlier ball-in-glove Mixkit 28454), `media/banner.mp4` + `media/banner.jpg`. Jason rejected the adult batter clip; the Ripken YouTube video was tried and dropped (mostly adults talking plus Ripken text; only ~2 s of kids).
 - **The four stat cards are gone** (Deposits in, Buckets full, General fund, Average per player). The jerseys already show deposits.
 - **General Fund is now a bucket card**, always last in The Breakdown: it fills red on the same $1,000 scale as a jersey (gold at $1,000), shows the amount and "Not tied to a player", and opens the General Fund popup. Money goes there when the Player column is blank **or says "General Fund"** (also "General" or "Team"); those rows never become a jersey. Nicole's ~$100 from Sideline Society gear sales goes here (Player = General Fund).
 
